@@ -1,0 +1,303 @@
+import type { Establishment, Inspection, Complaint, LabResult, Alert, DashboardStats, TrendPoint } from '../types';
+
+export const establishments: Establishment[] = [
+  {
+    id: 'est-001', name: 'Green Leaf Kitchen', type: 'restaurant',
+    address: '14 MG Road, Sector 5', city: 'Pune', region: 'Maharashtra',
+    riskScore: 82, riskLevel: 'critical', riskTrend: [45, 52, 58, 67, 74, 82],
+    lastInspection: '2026-07-10', nextInspection: null,
+    violationCount: 7, complaintCount: 12, status: 'under-review',
+    licenseNumber: 'FSSAI-2024-MH-00412', licenseExpiry: '2027-03-15', licenseStatus: 'valid',
+    owner: 'Rajesh Kulkarni', phone: '+91 98765 43210',
+    latitude: 18.5204, longitude: 73.8567,
+    aiRecommendation: 'Priority inspection within 48 hours — complaint spike + previous critical violations',
+  },
+  {
+    id: 'est-002', name: 'Sunrise Foods & Bakery', type: 'bakery',
+    address: '28 Station Road', city: 'Nagpur', region: 'Maharashtra',
+    riskScore: 71, riskLevel: 'high', riskTrend: [30, 35, 42, 55, 63, 71],
+    lastInspection: '2026-06-22', nextInspection: '2026-08-25',
+    violationCount: 4, complaintCount: 6, status: 'active',
+    licenseNumber: 'FSSAI-2023-MH-01187', licenseExpiry: '2026-12-01', licenseStatus: 'valid',
+    owner: 'Meena Sharma', phone: '+91 94321 67890',
+    latitude: 21.1458, longitude: 79.0882,
+    aiRecommendation: 'Schedule follow-up inspection — lab result pending review',
+  },
+  {
+    id: 'est-003', name: 'Urban Spice Restaurant', type: 'restaurant',
+    address: '5th Floor, Phoenix Mall, LBS Marg', city: 'Mumbai', region: 'Maharashtra',
+    riskScore: 34, riskLevel: 'low', riskTrend: [40, 38, 36, 35, 34, 34],
+    lastInspection: '2026-07-28', nextInspection: '2026-11-28',
+    violationCount: 1, complaintCount: 2, status: 'active',
+    licenseNumber: 'FSSAI-2025-MH-00093', licenseExpiry: '2028-01-10', licenseStatus: 'valid',
+    owner: 'Vikram Patel', phone: '+91 99887 76655',
+    latitude: 19.0760, longitude: 72.8777,
+    aiRecommendation: null,
+  },
+  {
+    id: 'est-004', name: 'Fresh Bowl Café', type: 'cafe',
+    address: '12 Linking Road, Bandra', city: 'Mumbai', region: 'Maharashtra',
+    riskScore: 56, riskLevel: 'medium', riskTrend: [32, 38, 40, 45, 50, 56],
+    lastInspection: '2026-05-14', nextInspection: '2026-09-14',
+    violationCount: 3, complaintCount: 5, status: 'active',
+    licenseNumber: 'FSSAI-2024-MH-00876', licenseExpiry: '2027-05-20', licenseStatus: 'valid',
+    owner: 'Ananya Desai', phone: '+91 88776 54321',
+    latitude: 19.0596, longitude: 72.8295,
+    aiRecommendation: 'Monitor — rising complaint trend detected',
+  },
+  {
+    id: 'est-005', name: 'Central Market Foods', type: 'market',
+    address: 'Shop 7, APMC Market', city: 'Navi Mumbai', region: 'Maharashtra',
+    riskScore: 88, riskLevel: 'critical', riskTrend: [60, 65, 70, 78, 84, 88],
+    lastInspection: '2026-04-05', nextInspection: null,
+    violationCount: 9, complaintCount: 15, status: 'under-review',
+    licenseNumber: 'FSSAI-2023-MH-02341', licenseExpiry: '2026-09-30', licenseStatus: 'expiring',
+    owner: 'Suresh Mehta', phone: '+91 97654 32109',
+    latitude: 19.0330, longitude: 73.0297,
+    aiRecommendation: 'Immediate inspection — multiple critical violations unresolved, license expiring',
+  },
+  {
+    id: 'est-006', name: 'Lakeview Hotel & Restaurant', type: 'hotel',
+    address: '88 Lake Drive, Rankala', city: 'Kolhapur', region: 'Maharashtra',
+    riskScore: 22, riskLevel: 'low', riskTrend: [28, 26, 25, 24, 23, 22],
+    lastInspection: '2026-08-01', nextInspection: '2026-12-01',
+    violationCount: 0, complaintCount: 1, status: 'active',
+    licenseNumber: 'FSSAI-2025-MH-00567', licenseExpiry: '2028-08-01', licenseStatus: 'valid',
+    owner: 'Priya Joshi', phone: '+91 90123 45678',
+    latitude: 16.7050, longitude: 74.2433,
+    aiRecommendation: null,
+  },
+  {
+    id: 'est-007', name: 'Royal Tandoor', type: 'restaurant',
+    address: '3 Civil Lines', city: 'Aurangabad', region: 'Maharashtra',
+    riskScore: 64, riskLevel: 'high', riskTrend: [40, 44, 48, 55, 60, 64],
+    lastInspection: '2026-06-10', nextInspection: '2026-08-30',
+    violationCount: 5, complaintCount: 8, status: 'active',
+    licenseNumber: 'FSSAI-2024-MH-01098', licenseExpiry: '2027-06-10', licenseStatus: 'valid',
+    owner: 'Mohammed Iqbal', phone: '+91 87654 32100',
+    latitude: 19.8762, longitude: 75.3433,
+    aiRecommendation: 'Expedite scheduled inspection — seasonal risk factor elevated',
+  },
+  {
+    id: 'est-008', name: 'Shree Ganesh Catering', type: 'catering',
+    address: '45 Industrial Area, Phase 2', city: 'Pune', region: 'Maharashtra',
+    riskScore: 47, riskLevel: 'medium', riskTrend: [50, 48, 47, 46, 47, 47],
+    lastInspection: '2026-07-15', nextInspection: '2026-10-15',
+    violationCount: 2, complaintCount: 3, status: 'active',
+    licenseNumber: 'FSSAI-2024-MH-00654', licenseExpiry: '2027-07-15', licenseStatus: 'valid',
+    owner: 'Ganesh Patil', phone: '+91 91234 56789',
+    latitude: 18.5074, longitude: 73.8077,
+    aiRecommendation: null,
+  },
+  {
+    id: 'est-009', name: 'Desi Dhaba Express', type: 'street-food',
+    address: 'Near Railway Station, Stall 12', city: 'Nashik', region: 'Maharashtra',
+    riskScore: 76, riskLevel: 'high', riskTrend: [55, 58, 62, 68, 72, 76],
+    lastInspection: '2026-05-20', nextInspection: null,
+    violationCount: 6, complaintCount: 9, status: 'under-review',
+    licenseNumber: 'FSSAI-2023-MH-03421', licenseExpiry: '2026-08-20', licenseStatus: 'expiring',
+    owner: 'Ramesh Yadav', phone: '+91 78901 23456',
+    latitude: 19.9975, longitude: 73.7898,
+    aiRecommendation: 'License expiring — trigger renewal notice + schedule inspection',
+  },
+  {
+    id: 'est-010', name: 'Annapurna Grocery', type: 'grocery',
+    address: '22 Market Yard Road', city: 'Solapur', region: 'Maharashtra',
+    riskScore: 41, riskLevel: 'medium', riskTrend: [38, 39, 40, 40, 41, 41],
+    lastInspection: '2026-07-01', nextInspection: '2026-11-01',
+    violationCount: 2, complaintCount: 2, status: 'active',
+    licenseNumber: 'FSSAI-2024-MH-01543', licenseExpiry: '2027-07-01', licenseStatus: 'valid',
+    owner: 'Sanjay Bhosale', phone: '+91 85432 10987',
+    latitude: 17.6599, longitude: 75.9064,
+    aiRecommendation: null,
+  },
+  {
+    id: 'est-011', name: 'Paradise Food Processing', type: 'food-processing',
+    address: 'Plot 34, MIDC Chakan', city: 'Pune', region: 'Maharashtra',
+    riskScore: 69, riskLevel: 'high', riskTrend: [50, 52, 58, 62, 65, 69],
+    lastInspection: '2026-06-01', nextInspection: '2026-08-20',
+    violationCount: 4, complaintCount: 3, status: 'active',
+    licenseNumber: 'FSSAI-2024-MH-00321', licenseExpiry: '2027-06-01', licenseStatus: 'valid',
+    owner: 'Farid Khan', phone: '+91 76543 21098',
+    latitude: 18.7577, longitude: 73.8658,
+    aiRecommendation: 'Review pending lab results before scheduled inspection',
+  },
+  {
+    id: 'est-012', name: 'Mama\'s Kitchen', type: 'restaurant',
+    address: '67 FC Road', city: 'Pune', region: 'Maharashtra',
+    riskScore: 15, riskLevel: 'low', riskTrend: [20, 18, 17, 16, 15, 15],
+    lastInspection: '2026-08-05', nextInspection: '2027-02-05',
+    violationCount: 0, complaintCount: 0, status: 'active',
+    licenseNumber: 'FSSAI-2025-MH-00789', licenseExpiry: '2028-08-05', licenseStatus: 'valid',
+    owner: 'Sunita Deshpande', phone: '+91 65432 10987',
+    latitude: 18.5196, longitude: 73.8411,
+    aiRecommendation: null,
+  },
+];
+
+export const inspections: Record<string, Inspection[]> = {
+  'est-001': [
+    {
+      id: 'insp-001', establishmentId: 'est-001', date: '2026-07-10',
+      inspector: 'Dr. Anil Deshpande', outcome: 'critical-violation', score: 42,
+      violations: [
+        { id: 'v1', code: 'FSS-201', description: 'Pest evidence in food storage area', severity: 'critical', category: 'Sanitation', corrected: false },
+        { id: 'v2', code: 'FSS-105', description: 'Improper cold storage temperature (8°C, required ≤4°C)', severity: 'high', category: 'Temperature Control', corrected: false },
+        { id: 'v3', code: 'FSS-302', description: 'Staff handling food without gloves', severity: 'medium', category: 'Personal Hygiene', corrected: true },
+      ],
+      notes: 'Establishment requires immediate corrective action. Re-inspection mandated within 30 days.',
+      followUpDate: '2026-08-10',
+    },
+    {
+      id: 'insp-002', establishmentId: 'est-001', date: '2026-03-15',
+      inspector: 'Priya Nair', outcome: 'violation', score: 58,
+      violations: [
+        { id: 'v4', code: 'FSS-105', description: 'Refrigeration unit not maintaining required temperature', severity: 'high', category: 'Temperature Control', corrected: true },
+        { id: 'v5', code: 'FSS-401', description: 'Expired food products found on premises', severity: 'high', category: 'Food Storage', corrected: true },
+      ],
+      notes: 'Violations corrected during inspection. Follow-up showed compliance.',
+      followUpDate: '2026-04-15',
+    },
+  ],
+  'est-005': [
+    {
+      id: 'insp-003', establishmentId: 'est-005', date: '2026-04-05',
+      inspector: 'Rajiv Saxena', outcome: 'critical-violation', score: 35,
+      violations: [
+        { id: 'v6', code: 'FSS-201', description: 'Rodent droppings found near food handling area', severity: 'critical', category: 'Sanitation', corrected: false },
+        { id: 'v7', code: 'FSS-501', description: 'No FSSAI license displayed at premises', severity: 'high', category: 'Licensing', corrected: false },
+        { id: 'v8', code: 'FSS-103', description: 'Cross-contamination risk: raw meat stored above ready-to-eat items', severity: 'critical', category: 'Food Storage', corrected: false },
+        { id: 'v9', code: 'FSS-302', description: 'Workers lack food safety training certificates', severity: 'medium', category: 'Training', corrected: false },
+      ],
+      notes: 'Multiple critical violations. Escalated to regional supervisor. Suspension recommended if not corrected within 14 days.',
+      followUpDate: '2026-04-19',
+    },
+  ],
+};
+
+export const complaints: Complaint[] = [
+  { id: 'cmp-001', establishmentId: 'est-001', establishmentName: 'Green Leaf Kitchen', date: '2026-08-14', description: 'Found a metal fragment in biryani. Family member required dental check-up.', severity: 'critical', status: 'investigating', reporterType: 'citizen', category: 'Foreign Object' },
+  { id: 'cmp-002', establishmentId: 'est-001', establishmentName: 'Green Leaf Kitchen', date: '2026-08-12', description: 'Three family members fell ill after eating dinner. Symptoms: vomiting, diarrhea within 4 hours.', severity: 'high', status: 'investigating', reporterType: 'citizen', category: 'Food Poisoning' },
+  { id: 'cmp-003', establishmentId: 'est-005', establishmentName: 'Central Market Foods', date: '2026-08-13', description: 'Expired packaged milk being sold. Checked five packets, all past expiry by 2+ weeks.', severity: 'high', status: 'triaged', reporterType: 'citizen', category: 'Expired Products' },
+  { id: 'cmp-004', establishmentId: 'est-009', establishmentName: 'Desi Dhaba Express', date: '2026-08-11', description: 'Unhygienic conditions — open drain next to cooking area, flies on food.', severity: 'high', status: 'triaged', reporterType: 'anonymous', category: 'Hygiene' },
+  { id: 'cmp-005', establishmentId: 'est-004', establishmentName: 'Fresh Bowl Café', date: '2026-08-10', description: 'Rude staff when asked about ingredient allergens. No allergen information displayed.', severity: 'medium', status: 'new', reporterType: 'citizen', category: 'Labeling' },
+  { id: 'cmp-006', establishmentId: 'est-007', establishmentName: 'Royal Tandoor', date: '2026-08-09', description: 'Strong chemical smell in the kitchen area noticed while dining.', severity: 'medium', status: 'triaged', reporterType: 'citizen', category: 'Chemical Contamination' },
+  { id: 'cmp-007', establishmentId: 'est-005', establishmentName: 'Central Market Foods', date: '2026-08-08', description: 'Vegetables appear to be treated with excessive pesticides — skin irritation after handling.', severity: 'high', status: 'investigating', reporterType: 'citizen', category: 'Chemical Contamination' },
+  { id: 'cmp-008', establishmentId: 'est-002', establishmentName: 'Sunrise Foods & Bakery', date: '2026-08-07', description: 'Cake purchased had mold on the bottom layer, not visible at time of purchase.', severity: 'medium', status: 'resolved', reporterType: 'citizen', category: 'Spoilage' },
+  { id: 'cmp-009', establishmentId: 'est-011', establishmentName: 'Paradise Food Processing', date: '2026-08-06', description: 'Employee reports inadequate handwashing facilities in processing area.', severity: 'high', status: 'triaged', reporterType: 'employee', category: 'Hygiene' },
+  { id: 'cmp-010', establishmentId: 'est-001', establishmentName: 'Green Leaf Kitchen', date: '2026-08-05', description: 'Cockroach seen near the serving counter during evening hours.', severity: 'high', status: 'investigating', reporterType: 'citizen', category: 'Pest Control' },
+];
+
+export const labResults: Record<string, LabResult[]> = {
+  'est-001': [
+    { id: 'lab-001', establishmentId: 'est-001', date: '2026-07-12', testType: 'Microbial Analysis', sample: 'Kitchen surface swab', result: 'fail', findings: 'E. coli detected above permissible limits (>100 CFU/cm²)', lab: 'State Food Testing Laboratory, Pune' },
+    { id: 'lab-002', establishmentId: 'est-001', date: '2026-07-12', testType: 'Water Quality', sample: 'Tap water from kitchen', result: 'pass', findings: 'Within acceptable parameters', lab: 'State Food Testing Laboratory, Pune' },
+  ],
+  'est-005': [
+    { id: 'lab-003', establishmentId: 'est-005', date: '2026-04-08', testType: 'Pesticide Residue', sample: 'Leafy vegetables (spinach)', result: 'fail', findings: 'Organophosphate residue 3x above MRL', lab: 'Central Food Laboratory, Mumbai' },
+  ],
+};
+
+export const alerts: Alert[] = [
+  {
+    id: 'alt-001', establishmentId: 'est-001', establishmentName: 'Green Leaf Kitchen',
+    severity: 'critical', title: 'Critical complaint spike detected',
+    description: '4 complaints received in the last 72 hours including one foreign-object report and one food-poisoning cluster.',
+    trigger: 'Complaint velocity threshold exceeded (≥3 in 72h)',
+    action: 'Schedule priority inspection within 48 hours',
+    reasoning: 'Complaint spike correlates with previous critical-violation history (Jul 2026 inspection: score 42/100). E. coli detected in last lab test. Pattern matches 87% of establishments that received enforcement action in similar conditions.',
+    timestamp: '2026-08-14T14:30:00', status: 'new', riskScore: 82,
+  },
+  {
+    id: 'alt-002', establishmentId: 'est-005', establishmentName: 'Central Market Foods',
+    severity: 'critical', title: 'Unresolved critical violations — license expiring',
+    description: '4 critical violations from April inspection remain unresolved. FSSAI license expires Sep 30, 2026.',
+    trigger: 'Violation resolution deadline exceeded + license expiry <60 days',
+    action: 'Issue show-cause notice and schedule re-inspection',
+    reasoning: 'Establishment has not submitted corrective action proof for 4+ months. Combined with expiring license and continued complaints about expired products, suspension risk is elevated.',
+    timestamp: '2026-08-13T09:15:00', status: 'assigned', riskScore: 88,
+  },
+  {
+    id: 'alt-003', establishmentId: 'est-009', establishmentName: 'Desi Dhaba Express',
+    severity: 'high', title: 'License expiry + hygiene complaints',
+    description: 'License expires Aug 20. Two hygiene-related complaints in the past month. No inspection since May.',
+    trigger: 'License expiry <14 days + open complaints',
+    action: 'Send license renewal reminder and schedule inspection before expiry',
+    reasoning: 'Street-food vendors with expiring licenses and open complaints historically have a 62% violation rate on next inspection.',
+    timestamp: '2026-08-12T11:00:00', status: 'new', riskScore: 76,
+  },
+  {
+    id: 'alt-004', establishmentId: 'est-011', establishmentName: 'Paradise Food Processing',
+    severity: 'high', title: 'Employee whistleblower report + pending lab results',
+    description: 'Internal report about inadequate hygiene facilities. Lab results from recent sampling still pending.',
+    trigger: 'Employee complaint received + lab results overdue',
+    action: 'Expedite lab results and prepare for unannounced inspection',
+    reasoning: 'Employee reports have a 73% confirmation rate for processing facilities. Pending lab results may compound the risk assessment.',
+    timestamp: '2026-08-11T16:45:00', status: 'triaged', riskScore: 69,
+  },
+  {
+    id: 'alt-005', establishmentId: 'est-004', establishmentName: 'Fresh Bowl Café',
+    severity: 'medium', title: 'Rising complaint trend',
+    description: 'Complaint count has increased from 1 to 5 over 90 days. Risk score trending upward.',
+    trigger: 'Complaint trend slope exceeds threshold',
+    action: 'Add to monitoring watchlist for next 30 days',
+    reasoning: 'Current trajectory projects risk score reaching "high" within 45 days if trend continues. Early monitoring may prevent escalation.',
+    timestamp: '2026-08-10T08:30:00', status: 'resolved', riskScore: 56,
+  },
+  {
+    id: 'alt-006', establishmentId: 'est-007', establishmentName: 'Royal Tandoor',
+    severity: 'medium', title: 'Seasonal risk factor elevated',
+    description: 'Monsoon season increases food-safety risk for this region. Combined with existing complaints about chemical smell.',
+    trigger: 'Seasonal risk model adjustment + open complaint',
+    action: 'Move scheduled inspection forward by 2 weeks',
+    reasoning: 'Historical data shows 40% increase in food-safety violations in Maharashtra during Jul–Sep monsoon period, particularly for restaurants.',
+    timestamp: '2026-08-09T13:00:00', status: 'triaged', riskScore: 64,
+  },
+];
+
+export const dashboardStats: DashboardStats = {
+  totalEstablishments: 1284,
+  highRiskCount: 87,
+  inspectionsScheduled: 24,
+  activeAlerts: 11,
+  signalsProcessed: 3847,
+  complianceRate: 78.4,
+};
+
+export const riskDistribution = [
+  { label: 'Critical', value: 23, color: 'var(--color-risk-critical)' },
+  { label: 'High', value: 64, color: 'var(--color-risk-high)' },
+  { label: 'Medium', value: 198, color: 'var(--color-risk-medium)' },
+  { label: 'Low', value: 999, color: 'var(--color-risk-low)' },
+];
+
+export const riskTrend: TrendPoint[] = [
+  { date: '2026-05-16', value: 62 }, { date: '2026-05-23', value: 65 },
+  { date: '2026-05-30', value: 61 }, { date: '2026-06-06', value: 68 },
+  { date: '2026-06-13', value: 72 }, { date: '2026-06-20', value: 70 },
+  { date: '2026-06-27', value: 75 }, { date: '2026-07-04', value: 78 },
+  { date: '2026-07-11', value: 74 }, { date: '2026-07-18', value: 80 },
+  { date: '2026-07-25', value: 83 }, { date: '2026-08-01', value: 79 },
+  { date: '2026-08-08', value: 85 }, { date: '2026-08-15', value: 87 },
+];
+
+export const complaintTrend: TrendPoint[] = [
+  { date: '2026-05-16', value: 8 }, { date: '2026-05-23', value: 12 },
+  { date: '2026-05-30', value: 9 }, { date: '2026-06-06', value: 15 },
+  { date: '2026-06-13', value: 11 }, { date: '2026-06-20', value: 18 },
+  { date: '2026-06-27', value: 14 }, { date: '2026-07-04', value: 22 },
+  { date: '2026-07-11', value: 19 }, { date: '2026-07-18', value: 25 },
+  { date: '2026-07-25', value: 21 }, { date: '2026-08-01', value: 28 },
+  { date: '2026-08-08', value: 24 }, { date: '2026-08-15', value: 31 },
+];
+
+export const violationCategories = [
+  { label: 'Sanitation', value: 34 },
+  { label: 'Temperature Control', value: 28 },
+  { label: 'Food Storage', value: 22 },
+  { label: 'Personal Hygiene', value: 18 },
+  { label: 'Pest Control', value: 15 },
+  { label: 'Licensing', value: 12 },
+  { label: 'Labeling', value: 9 },
+  { label: 'Training', value: 7 },
+];
